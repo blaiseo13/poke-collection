@@ -6,7 +6,8 @@
 //   node tools/make-friend-link.js --rules             (re)write private\firestore-rules-friends.txt (the one-time paste)
 // Signs in as an editor device with the private edit key (private\edit-key.txt, never printed) and reuses that
 // device next time (private\script-device.json), so it doesn't pile up devices. Prints counts only, never keys.
-// If the rules aren't published yet, Firestore answers 403 and NOTHING is written locally.
+// If the rules aren't published yet, Firestore answers 403: no friend key, link or registry entry is written
+// (the rules file and private\script-device.json may still be written).
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const P = dir => ({

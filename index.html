@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poké Collection</title>
-<script id="stayfresh">/* stay fresh: version.json on the site vs this build */(function(){var V='42',t0=Date.now(),shown=false;function go(t){var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString())}function pill(t){if(shown)return;shown=true;var b=document.createElement('button');b.id='newver';b.type='button';b.textContent='✨ New version · tap to refresh';b.style.cssText='position:fixed;z-index:9999;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:10px 18px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#F59E0B,#EF4444 55%,#4F46E5);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';b.onclick=function(){go(t)};(document.body||document.documentElement).appendChild(b)}function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var t=j&&String(j.v||'');if(!t||!(parseInt(t,10)>parseInt(V,10)))return;if(Date.now()-t0<5000)go(t);else pill(t)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});setInterval(chk,300000)})();</script>
-<script src="js/friends.js?v=42"></script>
+<script id="stayfresh">/* stay fresh: version.json on the site vs this build */(function(){var V='43',t0=Date.now(),shown=false;function go(t){var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString())}function pill(t){if(shown)return;shown=true;var b=document.createElement('button');b.id='newver';b.type='button';b.textContent='✨ New version · tap to refresh';b.style.cssText='position:fixed;z-index:9999;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:10px 18px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#F59E0B,#EF4444 55%,#4F46E5);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';b.onclick=function(){go(t)};(document.body||document.documentElement).appendChild(b)}function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var t=j&&String(j.v||'');if(!t||!(parseInt(t,10)>parseInt(V,10)))return;if(Date.now()-t0<5000)go(t);else pill(t)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});setInterval(chk,300000)})();</script>
+<script src="js/friends.js?v=43"></script>
 <script>/* private links: edit (#edit-KEY / ?edit=KEY) or friend binder (#friend-ID-KEY/name / ?friend=ID-KEY). Kept in the address so "Add to Home Screen" (own storage on iPhone) carries them. The address decides; else a stored edit key beats a stored friend link */(function(){var F=window.PKFR,h=location.hash,q=new URLSearchParams(location.search),k=null;if(h.indexOf("#edit-")===0)k=h.slice(6);else if(q.get("edit"))k=q.get("edit");var uf=F?F.friendFromUrl(h,location.search):null,sf=null,ek=null;try{sf=JSON.parse(localStorage.getItem("pkc.friend")||"null")}catch(e){}try{ek=localStorage.getItem("pkc.editKey")}catch(e){}if(uf&&!uf.name&&sf&&sf.fid===uf.fid)uf.name=sf.name||"";var m=F?F.pickMode(uf,k,ek,sf):{mode:k||ek?"editor":"view"};if(m.mode==="friend"){window.PKC_FRIEND=m.friend;try{localStorage.setItem("pkc.friend",JSON.stringify(m.friend))}catch(e){}if(h.indexOf("#friend-")===0||!q.get("friend"))history.replaceState(null,"",location.pathname+F.friendQuery(m.friend)+(h.indexOf("#friend-")===0?"":h))}else if(k){try{localStorage.setItem("pkc.editKey",k)}catch(e){}if(h.indexOf("#edit-")===0)history.replaceState(null,"",location.pathname+"?edit="+encodeURIComponent(k))}})();</script>
-<link rel="manifest" href="manifest.webmanifest?v=42">
-<link rel="icon" href="icons/favicon-64.png?v=42" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=42">
+<link rel="manifest" href="manifest.webmanifest?v=43">
+<link rel="icon" href="icons/favicon-64.png?v=43" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=43">
 <meta name="theme-color" content="#F8F9FA">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1052,10 +1052,10 @@ body.peek .quickbtn,body.peek .acts,body.peek .stagebtns{display:none!important}
 <canvas id="fx"></canvas>
 <div class="asof"><span id="priceState"></span> <span id="asof"></span></div>
 
-<script src="data/cards.js?v=42"></script>
-<script src="data/my-collection.js?v=42"></script>
-<script src="data/sync.js?v=42"></script>
-<script src="js/binder.js?v=42"></script>
+<script src="data/cards.js?v=43"></script>
+<script src="data/my-collection.js?v=43"></script>
+<script src="data/sync.js?v=43"></script>
+<script src="js/binder.js?v=43"></script>
 <script>
 (() => {
 'use strict';
@@ -1751,18 +1751,18 @@ renderGrid(); quickCount(); placePill(); window.PKX && PKX.start(); if (GAME ===
  document.fonts && document.fonts.ready.then(placePill);
 })();
 </script>
-<script src="js/ladder.js?v=42"></script>
-<script src="js/sets.js?v=42"></script>
-<script src="js/extras.js?v=42"></script>
-<script src="data/trending.js?v=42"></script>
-<script src="js/trending.js?v=42"></script>
-<script src="js/packs.js?v=42"></script>
-<script src="js/best.js?v=42"></script>
-<script src="js/onepiece.js?v=42"></script>
+<script src="js/ladder.js?v=43"></script>
+<script src="js/sets.js?v=43"></script>
+<script src="js/extras.js?v=43"></script>
+<script src="data/trending.js?v=43"></script>
+<script src="js/trending.js?v=43"></script>
+<script src="js/packs.js?v=43"></script>
+<script src="js/best.js?v=43"></script>
+<script src="js/onepiece.js?v=43"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="data/firebase-config.js?v=42"></script>
-<script src="js/cloud.js?v=42"></script>
+<script src="data/firebase-config.js?v=43"></script>
+<script src="js/cloud.js?v=43"></script>
 </body>
 </html>

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poké Collection</title>
-<script id="stayfresh">/* stay fresh: reload when a newer build is on the site */(function(){var V='41';function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});setInterval(chk,300000)})();</script>
-<script>/* private edit link: #edit-KEY or ?edit=KEY. Keep it in the address as ?edit= so "Add to Home Screen" (own storage on iPhone) carries it */(function(){var h=location.hash,k=null,q=new URLSearchParams(location.search);if(h.indexOf("#edit-")===0)k=h.slice(6);else if(q.get("edit"))k=q.get("edit");if(k){try{localStorage.setItem("pkc.editKey",k)}catch(e){}if(h.indexOf("#edit-")===0)history.replaceState(null,"",location.pathname+"?edit="+encodeURIComponent(k))}})();</script>
-<link rel="manifest" href="manifest.webmanifest?v=41">
-<link rel="icon" href="icons/favicon-64.png?v=41" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=41">
+<script id="stayfresh">/* stay fresh: version.json on the site vs this build */(function(){var V='42',t0=Date.now(),shown=false;function go(t){var u=new URL(location.href);if(u.searchParams.get('v')===t)return;u.searchParams.set('v',t);location.replace(u.toString())}function pill(t){if(shown)return;shown=true;var b=document.createElement('button');b.id='newver';b.type='button';b.textContent='✨ New version · tap to refresh';b.style.cssText='position:fixed;z-index:9999;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);border:0;border-radius:999px;padding:10px 18px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#F59E0B,#EF4444 55%,#4F46E5);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';b.onclick=function(){go(t)};(document.body||document.documentElement).appendChild(b)}function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var t=j&&String(j.v||'');if(!t||!(parseInt(t,10)>parseInt(V,10)))return;if(Date.now()-t0<5000)go(t);else pill(t)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});setInterval(chk,300000)})();</script>
+<script src="js/friends.js?v=42"></script>
+<script>/* private links: edit (#edit-KEY / ?edit=KEY) or friend binder (#friend-ID-KEY/name / ?friend=ID-KEY). Kept in the address so "Add to Home Screen" (own storage on iPhone) carries them. The address decides; else a stored edit key beats a stored friend link */(function(){var F=window.PKFR,h=location.hash,q=new URLSearchParams(location.search),k=null;if(h.indexOf("#edit-")===0)k=h.slice(6);else if(q.get("edit"))k=q.get("edit");var uf=F?F.friendFromUrl(h,location.search):null,sf=null,ek=null;try{sf=JSON.parse(localStorage.getItem("pkc.friend")||"null")}catch(e){}try{ek=localStorage.getItem("pkc.editKey")}catch(e){}if(uf&&!uf.name&&sf&&sf.fid===uf.fid)uf.name=sf.name||"";var m=F?F.pickMode(uf,k,ek,sf):{mode:k||ek?"editor":"view"};if(m.mode==="friend"){window.PKC_FRIEND=m.friend;try{localStorage.setItem("pkc.friend",JSON.stringify(m.friend))}catch(e){}if(h.indexOf("#friend-")===0||!q.get("friend"))history.replaceState(null,"",location.pathname+F.friendQuery(m.friend)+(h.indexOf("#friend-")===0?"":h))}else if(k){try{localStorage.setItem("pkc.editKey",k)}catch(e){}if(h.indexOf("#edit-")===0)history.replaceState(null,"",location.pathname+"?edit="+encodeURIComponent(k))}})();</script>
+<link rel="manifest" href="manifest.webmanifest?v=42">
+<link rel="icon" href="icons/favicon-64.png?v=42" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=42">
 <meta name="theme-color" content="#F8F9FA">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -880,6 +881,44 @@ body.game-op #tabs button[data-v="best"]{display:none}
 @media (max-width:760px){.lsheet{padding:0;align-items:flex-end}.lin{border-radius:14px 14px 0 0;max-height:90vh}.rung{flex-basis:72%}.nimg{width:52px}.nimg.sm{width:36px}}
 
 .np::after{content:' raw';font-size:.72em;color:var(--text3);font-weight:500}
+/* ---------- friend binders (11/27/26) ---------- */
+.owners{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+.owners[hidden],.chip[hidden]{display:none!important}
+.owners .olab{flex:none;font:800 11px Inter,system-ui,sans-serif;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.ochips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:2px;-webkit-overflow-scrolling:touch}
+.ochips::-webkit-scrollbar{display:none}
+.och{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--text2);cursor:pointer;transition:all .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.och b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5E7EB;color:#6B7280;font:900 12px Inter,system-ui,sans-serif;transition:all .15s}
+.och small{font:700 11px Inter,system-ui,sans-serif;color:var(--text3)}
+.och.on{border-color:var(--pc);background:#fff;color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 18%,transparent)}
+.och.on b{background:var(--pc);color:#fff}
+.och:active{transform:scale(.95)}
+.fppl{display:flex;flex-wrap:wrap;gap:3px;padding:2px 2px 6px;min-width:0}
+.fpp{font:800 10px Inter,system-ui,sans-serif;border-radius:99px;padding:2px 7px;color:#fff;background:var(--pc);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fpp.none{background:#FEF2F2;color:#B91C1C;box-shadow:inset 0 0 0 1.5px #FCA5A5}
+.fpp.owned{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.fpp.more{background:#E5E7EB;color:var(--text2)}
+.qp{display:flex;gap:2px;margin-top:2px}
+.qp i{font:900 9px Inter,system-ui,sans-serif;font-style:normal;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#F3F4F6;color:#9CA3AF}
+.qp i.binder,.qp i.owned{background:var(--pc);color:#fff}
+.who{margin:12px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#fff}
+.who .wh{font:800 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px}
+.wr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #F3F4F6;font-size:13px;min-width:0}
+.wh+.wr{border-top:0}
+.wr b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#fff;font:900 11px Inter,system-ui,sans-serif}
+.wr span{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr em{margin-left:auto;flex:none;font:800 11px Inter,system-ui,sans-serif;font-style:normal;border-radius:99px;padding:3px 9px;color:#fff;background:var(--green);white-space:nowrap}
+.wr.owned em{background:var(--accent)}
+.wr.none em{background:#FEE2E2;color:#B91C1C}
+.wr.none b{background:#D1D5DB}
+.fmode{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:800 12px Inter,system-ui,sans-serif;background:#ECFDF5;color:#065F46;border:1.5px solid #A7F3D0;white-space:nowrap;max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+.fmode[hidden]{display:none}
+.fmode i{flex:none;width:8px;height:8px;border-radius:50%;background:#F59E0B}
+.fmode.ok i{background:var(--green)}
+.fmode.off{background:#FEF3C7;color:#92400E;border-color:#FCD34D}
+.fm #binderSel,.fm .phonelink{display:none!important}
+body.viewonly.fm .quickbtn{display:inline-flex}
+body.peek .quickbtn,body.peek .acts,body.peek .stagebtns{display:none!important}
 </style>
 </head>
 <body class="viewonly">
@@ -918,6 +957,7 @@ body.game-op #tabs button[data-v="best"]{display:none}
   <div class="hwrap">
     <div class="logo"><div class="ball emb" id="logoBall" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -14 112 112">  <defs>  <radialGradient id="em-molten" cx="42%" cy="30%" r="70%">   <stop offset="0" stop-color="#FFF6C2"/>   <stop offset=".28" stop-color="#FFC233"/>   <stop offset=".6" stop-color="#FF6A00"/>   <stop offset="1" stop-color="#B81E00"/>  </radialGradient>  <linearGradient id="em-coal" x1="0" y1="0" x2="0" y2="1">   <stop offset="0" stop-color="#4A1C0E"/>   <stop offset="1" stop-color="#160704"/>  </linearGradient>  <radialGradient id="em-core" cx="45%" cy="40%" r="60%">   <stop offset="0" stop-color="#FFFBE6"/>   <stop offset=".45" stop-color="#FFD24D"/>   <stop offset="1" stop-color="#FF5A00"/>  </radialGradient>  <linearGradient id="em-lick" x1="0" y1="1" x2="0" y2="0">   <stop offset="0" stop-color="#FF5A00"/>   <stop offset=".6" stop-color="#FFB020"/>   <stop offset="1" stop-color="#FFE680" stop-opacity=".2"/>  </linearGradient>  <clipPath id="em-orb"><circle cx="50" cy="54" r="40"/></clipPath> </defs>  <g class="licks" fill="url(#em-lick)">  <path class="l1" d="M28 28 C22 16 31 8 28 -2 C40 6 42 18 38 28 Z"/>  <path class="l2" d="M44 20 C38 6 50 -2 48 -12 C62 0 62 12 57 21 Z"/>  <path class="l3" d="M62 26 C60 14 70 8 71 0 C79 11 77 21 72 29 Z"/> </g> <g clip-path="url(#em-orb)">  <rect x="0" y="0" width="100" height="100" fill="url(#em-molten)"/>    <path d="M6 62 C18 50 28 70 40 58 S60 44 72 54 S88 58 96 48 L96 100 L6 100 Z" fill="url(#em-coal)"/>  <g fill="#FF8A1F" opacity=".9">   <circle cx="26" cy="80" r="1.4"/><circle cx="40" cy="88" r="1"/><circle cx="62" cy="82" r="1.6"/><circle cx="74" cy="72" r="1"/><circle cx="52" cy="76" r=".9"/>  </g> </g>  <g clip-path="url(#em-orb)"><path d="M6 62 C18 50 28 70 40 58 S60 44 72 54 S88 58 96 48" fill="none" stroke="#1E0803" stroke-width="5.5"/></g> <circle cx="50" cy="54" r="40" fill="none" stroke="#1E0803" stroke-width="4.5"/>  <circle cx="50" cy="52" r="11.5" fill="#1E0803"/> <circle class="core" cx="50" cy="52" r="7" fill="url(#em-core)"/> <circle cx="47.5" cy="49.5" r="2" fill="#fff" opacity=".85"/></svg></div>Poké Collection<select id="binderSel" class="binderSel" aria-label="Binder" title="Switch binder"></select><span class="editchip" id="editChip" hidden>✏️ Editing</span></div>
     <div class="gamesw" id="gameSw" role="group" aria-label="Card game"><button data-g="pk" class="on" type="button">Pokémon</button><button data-g="op" type="button">One Piece</button></div>
+    <span class="fmode" id="fmode" hidden></span>
     <div class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" placeholder="Search name or #number" autocomplete="off"><kbd>/</kbd>
@@ -934,6 +974,7 @@ body.game-op #tabs button[data-v="best"]{display:none}
   <section class="view on" id="v-collection">
     <div class="kpis" id="kpis"></div>
     <div class="quickbar" id="quickBar"><span>✅ <b>Quick edit:</b> tap to cycle <span class="qlegend"><i style="background:var(--green)">📒 In binder</i>→<i style="background:var(--accent)">✓ Owned</i>→<i style="background:#9CA3AF">✗ Not owned</i></span> Every tap saves.</span><span class="qcount" id="quickCount"></span></div>
+    <div class="owners" id="owners" hidden><span class="olab">👥 Whose</span><div class="ochips" id="ownerChips" role="group" aria-label="Whose binders to show"></div></div>
     <div class="filters">
       <button class="quickbtn" id="quickBtn" type="button" aria-pressed="false">✅ Quick edit</button>
       <div class="chips" id="genChips"></div>
@@ -1011,10 +1052,10 @@ body.game-op #tabs button[data-v="best"]{display:none}
 <canvas id="fx"></canvas>
 <div class="asof"><span id="priceState"></span> <span id="asof"></span></div>
 
-<script src="data/cards.js?v=41"></script>
-<script src="data/my-collection.js?v=41"></script>
-<script src="data/sync.js?v=41"></script>
-<script src="js/binder.js?v=41"></script>
+<script src="data/cards.js?v=42"></script>
+<script src="data/my-collection.js?v=42"></script>
+<script src="data/sync.js?v=42"></script>
+<script src="js/binder.js?v=42"></script>
 <script>
 (() => {
 'use strict';
@@ -1051,7 +1092,7 @@ function tierOfRarity(r) { const n = String(r || '').toLowerCase().replace(/[_\s
 const RARITY_PTS = [1, 3, 5, 10, 25, 60];
 const TEN_YEARS_AGO = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 10); return d.toISOString().slice(0, 10); })();
 function cardPoints(tier, usd, date) { let p = RARITY_PTS[Math.max(0, Math.min(5, tier || 0))] + Math.min(500, Math.round(usd || 0)); if (date && date < TEN_YEARS_AGO) p *= 1.5; return Math.round(p); }
-function binderPoints() { let total = 0; SPECIES.forEach(sp => { const o = ownedOf(sp.dex); if (!o || S.toFile[sp.dex]) return; const c = displayCard(sp); total += cardPoints(o.t, window.PKX && PKX.priceValue ? PKX.priceValue(c, o.t) : 0, c.date); }); return total; }
+function binderPoints(m) { m = m || { owned: S.owned, toFile: S.toFile }; let total = 0; SPECIES.forEach(sp => { const o = m.owned[sp.dex]; if (!o || m.toFile[sp.dex]) return; const c = cardFor(sp, o); total += cardPoints(o.t, window.PKX && PKX.priceValue ? PKX.priceValue(c, o.t) : 0, c.date); }); return total; }
 
 const TYPE_C = ['#16A34A','#EA580C','#2563EB','#EAB308','#A855F7','#B45309','#334155','#64748B','#EC4899','#B8860B','#A8A29E'];
 const GENS = [[1,151,'Kanto'],[152,251,'Johto'],[252,386,'Hoenn'],[387,493,'Sinnoh'],[494,649,'Unova'],[650,721,'Kalos'],[722,809,'Alola'],[810,905,'Galar'],[906,1025,'Paldea']];
@@ -1138,14 +1179,79 @@ let FAVS; try { FAVS = new Set(JSON.parse(localStorage.getItem('pkc.favs')) || [
 // goals: { dex: [tier, cardId] } (Need tab ladders), synced in prefs/main.goals
 let GOALS; try { GOALS = JSON.parse(localStorage.getItem('pkc.goals')) || {}; } catch (e) { GOALS = {}; }
 const saveFavs = () => { try { localStorage.setItem('pkc.favs', JSON.stringify([...FAVS])); } catch (e) {} window.PKCloud && PKCloud.push(); };
-function displayCard(sp) {
-  const o = ownedOf(sp.dex);
+function displayCard(sp) { return cardFor(sp, ownedOf(sp.dex)); }
+function cardFor(sp, o) {
   if (!o) return sp.coolest;
   if (o.c && BY_ID.has(o.c)) return BY_ID.get(o.c);
   if (o.t <= 1) return sp.basic;
   const at = sp.pool.filter(c => c.tier === o.t);
   if (at.length) return at.reduce((b,c) => c.score > b.score || (c.score === b.score && c.date > b.date) ? c : b);
   return sp.basic;
+}
+/* ---------- friend binders (11/27/26) ---------- */
+// SELF = whose binder this device logs: 'me' on his devices, the friend's id on a friend's device (opened with their private link).
+const PF = window.PKFR, FRIEND = window.PKC_FRIEND || null, SELF = FRIEND ? FRIEND.fid : 'me';
+const escH = x => String(x == null ? '' : x).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+let PEOPLE = [], FR_LOADED = false, FR_SIG = '', MINE = { owned: {}, toFile: {} }, MINE_PENDING = false;
+if (FRIEND) { try { const m = JSON.parse(localStorage.getItem('pkc.friendMine') || 'null'); if (m && m.fid === FRIEND.fid && m.doc) { MINE = PF.binderFromDoc(m.doc); MINE_PENDING = !!m.pending; } } catch (e) {} }
+let OWNERS; try { OWNERS = JSON.parse(localStorage.getItem('pkc.owners') || 'null'); } catch (e) { OWNERS = null; }
+function persons() {
+  const me = { id: 'me', name: FRIEND ? 'Owner' : 'Me', color: '#4F46E5', owned: S.owned, toFile: S.toFile };
+  return (FRIEND ? [{ id: FRIEND.fid, name: FRIEND.name ? FRIEND.name + ' (you)' : 'You', color: '#059669', owned: MINE.owned, toFile: MINE.toFile }, me] : [me]).concat(PEOPLE);
+}
+let V = null;
+function view() { const ps = persons(); OWNERS = PF.cleanOwners(OWNERS, ps.map(p => p.id), SELF);
+  V = PF.buildView(OWNERS, SELF, Object.fromEntries(ps.map(p => [p.id, p]))); V.isMe = V.self && !FRIEND; document.body.classList.toggle('peek', !V.self); return V; }
+const selfData = () => FRIEND ? MINE : { owned: S.owned, toFile: S.toFile };
+const vMap = () => { const v = V || view(); return v.self ? selfData() : v; };
+const vOwned = dex => vMap().owned[dex];
+const vTF = dex => !!vMap().toFile[dex];
+const vWant = dex => (V || view()).isMe && WANT.has(dex);
+const selfOwned = dex => selfData().owned[dex];
+const shortName = n => n.length > 10 ? n.slice(0, 9) + '…' : n;
+function pplTile(dex) { const ex = (V || view()).extras; if (!ex.length) return '';
+  return `<div class="fppl">${ex.slice(0, 5).map(p => { const st = PF.stateOf(p, dex);
+    return `<span class="fpp ${st}" style="--pc:${p.color}" title="${escH(p.name)}: ${st === 'none' ? 'needs it' : st === 'owned' ? 'has it, not in binder' : 'in binder'}">${st === 'none' ? '✗' : '✓'} ${escH(shortName(p.name))}</span>`; }).join('')}${ex.length > 5 ? `<span class="fpp more">+${ex.length - 5}</span>` : ''}</div>`; }
+function pplQuick(dex) { const ex = (V || view()).extras; if (!ex.length) return '';
+  return `<span class="qp">${ex.slice(0, 6).map(p => `<i class="${PF.stateOf(p, dex)}" style="--pc:${p.color}" title="${escH(p.name)}">${escH(PF.initial(p.name))}</i>`).join('')}</span>`; }
+function whoHTML(sp) { const ps = persons(); if (ps.length < 2) return '';
+  return `<div class="who"><div class="wh">👥 Who has it</div>${PF.whoHas(sp.dex, ps).map(w => `<div class="wr ${w.state}"><b style="--pc:${w.color}">${escH(PF.initial(w.name))}</b><span>${escH(w.name)}</span><em>${w.state === 'none' ? '✗ Need' : (w.state === 'owned' ? '✓ Have · not in binder' : '📒 In binder') + (w.t >= 0 ? ' · ' + TIERS[w.t].l : '')}</em></div>`).join('')}</div>`; }
+function renderOwners() {
+  const ps = persons(), el = $('#owners'), show = ps.length > 1; el.hidden = !show;
+  const tb = $('#showChips [data-v="trade"]'), tradeOk = !!(V && V.self && V.extras.length);
+  if (tb) { tb.hidden = !tradeOk; if (!tradeOk && UI.show === 'trade') { UI.show = 'all'; document.querySelectorAll('#showChips .chip').forEach(c => c.classList.toggle('on', c.dataset.v === 'all')); } }
+  if (!show) return; const sel = new Set(OWNERS || []);
+  $('#ownerChips').innerHTML = ps.map(p => `<button class="och${sel.has(p.id) ? ' on' : ''}" type="button" data-o="${escH(p.id)}" style="--pc:${p.color}" aria-pressed="${sel.has(p.id)}"><b>${escH(PF.initial(p.name))}</b><span>${escH(p.name)}</span><small>${Object.keys(p.owned).length}</small></button>`).join('');
+}
+// friend's own binder: local first (kept on the device, pending until the cloud confirms), then one debounced write
+function persistMine() { if (!FRIEND) return; try { localStorage.setItem('pkc.friendMine', JSON.stringify({ fid: FRIEND.fid, pending: MINE_PENDING, doc: PF.friendDocBody(FRIEND.fid, 'main', FRIEND.name, MINE) })); } catch (e) {} }
+let mineT = null, mineV = 0, FR_STATUS = null;
+function flushMine(wait) { if (!FRIEND) return; clearTimeout(mineT); mineT = setTimeout(() => {
+  if (!window.PKCloud || !PKCloud.pushFriend) return; const v = ++mineV;
+  PKCloud.pushFriend(PF.friendDocBody(FRIEND.fid, 'main', FRIEND.name || 'Friend', MINE)).then(() => { if (v === mineV) { MINE_PENDING = false; persistMine(); setFriendUI(); } })
+    .catch(err => { const m = String((err && (err.code || err.message)) || '');
+      if (/connecting/.test(m)) { flushMine(1500); return; }
+      if (/denied|permission/i.test(m)) { toast('Your friend link isn’t switched on yet. Your taps are kept on this device.', '#D97706'); return; }
+      toast('Couldn’t save. Kept on this device, trying again.', '#DC2626'); flushMine(5000); }); }, wait == null ? 600 : wait); }
+function friendToggle(dex) {
+  if (!FR_LOADED) { toast('Loading your binder… one second', '#D97706'); return; }
+  PF.quickCycle(MINE, dex); MINE_PENDING = true; persistMine(); setFriendUI(); flushMine();
+}
+function setFriendUI() { const el = $('#fmode'); if (!FRIEND || !el) return; el.hidden = false;
+  el.className = 'fmode' + (FR_STATUS === true ? ' ok' : FR_STATUS === false ? ' off' : '');
+  el.innerHTML = '<i></i>' + (FR_STATUS === false ? 'Friend link not switched on yet' : FR_STATUS ? `Logging as ${escH(FRIEND.name || 'friend')}${MINE_PENDING ? ' · saving…' : ' · saved live'}` : 'Connecting your binder…'); }
+function setFriendStatus(ok) { FR_STATUS = !!ok; setFriendUI(); if (ok && MINE_PENDING && FR_LOADED) flushMine(0); }
+function setFriendName(n) { if (!FRIEND) return; FRIEND.name = PF.cleanName(n); try { localStorage.setItem('pkc.friend', JSON.stringify(FRIEND)); } catch (e) {} setFriendUI(); renderOwners(); }
+// live friend binders from Firebase (cloud.js). Redraw only when something actually changed, so taps never jump the page.
+function setPeople(docs, names, ok) {
+  FR_LOADED = true;
+  if (FRIEND) { const d = (docs || []).find(x => x && x.f === FRIEND.fid && (x.b || 'main') === 'main');
+    if (d && !MINE_PENDING) { MINE = PF.binderFromDoc(d); persistMine(); }
+    if (MINE_PENDING && FR_STATUS) flushMine(0); }
+  PEOPLE = PF.peopleFromDocs(docs || [], names || {}, FRIEND ? FRIEND.fid : null);
+  const sig = JSON.stringify([PEOPLE.map(p => [p.id, p.name, p.owned, p.toFile]), FRIEND ? [MINE.owned, MINE.toFile] : 0]);
+  if (sig === FR_SIG) return; FR_SIG = sig;
+  renderGrid(); if ($('#modal').classList.contains('on')) renderInfo();
 }
 const nextTier = sp => { const o = ownedOf(sp.dex); if (!o) return 0; return sp.tiersAvail.find(t => t > o.t); };
 
@@ -1191,7 +1297,10 @@ function chipRow(el, items, get, set) {
     el.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); renderGrid(); };
 }
 chipRow($('#genChips'), [[-1,'All gens'], ...GENS.map((g,i) => [i, 'Gen ' + ROMAN[i]])], () => UI.gen, v => UI.gen = v);
-chipRow($('#showChips'), [['all','All'],['owned','Owned'],['binder','📒 In binder'],['tofile','Not in binder'],['missing','Not owned'],['fav','♥ Favorites'],['want','Want list'],['unpicked','Printing not set']], () => UI.show, v => UI.show = v);
+chipRow($('#showChips'), [['all','All'],['owned','Owned'],['binder','📒 In binder'],['tofile','Not in binder'],['missing','Not owned'],['fav','♥ Favorites'],['want','Want list'],['unpicked','Printing not set'],['trade','🤝 Friend has, I need']], () => UI.show, v => UI.show = v);
+$('#ownerChips').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return;
+  OWNERS = PF.toggleOwner(OWNERS, b.dataset.o, persons().map(p => p.id), SELF); try { localStorage.setItem('pkc.owners', JSON.stringify(OWNERS)); } catch (e) {}
+  view(); if (!V.self && UI.quick) $('#quickBtn').click(); else renderGrid(); try { navigator.vibrate && navigator.vibrate(6); } catch (e) {} };
 $('#tierSel').innerHTML = '<option value="-1">Any form</option>' + TIERS.map((t,i) => `<option value="${i}">${t.l}</option>`).join('');
 $('#tierSel').onchange = e => { UI.tier = +e.target.value; renderGrid(); };
 $('#sortSel').onchange = e => { UI.sort = e.target.value; renderGrid(); };
@@ -1199,9 +1308,9 @@ let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeo
 document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('#q') && !$('#modal').classList.contains('on')) { e.preventDefault(); $('#q').focus(); } });
 
 /* ---------- KPIs ---------- */
-function stats() {
-  const owned = Object.keys(S.owned).length, tiers = [0,0,0,0,0,0];
-  Object.values(S.owned).forEach(o => tiers[o.t]++);
+function stats(own) { own = own || S.owned;
+  const owned = Object.keys(own).length, tiers = [0,0,0,0,0,0];
+  Object.values(own).forEach(o => tiers[o.t]++);
   return { owned, total: SPECIES.length, tiers, holoPlus: tiers[3]+tiers[4]+tiers[5] };
 }
 function countUp(el, to, suffix = '') {
@@ -1211,17 +1320,17 @@ function countUp(el, to, suffix = '') {
   requestAnimationFrame(step);
 }
 function renderKpis() {
-  const s = stats(), pct = s.owned / s.total * 100;
+  const vm = vMap(), s = stats(vm.owned), pct = s.owned / s.total * 100;
   const k = $('#kpis');
   if (!k.children.length) k.innerHTML = [
     ['Owned','owned','var(--accent)'],['Complete','pct','var(--green)'],['⭐ Binder points','holo','#D97706'],['Still missing','miss','var(--red)']
   ].map(([l,id,c],i) => `<div class="kpi" style="--c:${c};animation-delay:${i*60}ms"><div class="lab">${l}</div><div class="val" id="k-${id}">0</div><div class="sub" id="ks-${id}"></div><div class="bar" id="kb-${id}"></div></div>`).join('');
-  countUp($('#k-owned'), s.owned); $('#ks-owned').textContent = `of ${s.total.toLocaleString()} · ${s.owned - Object.keys(S.toFile).filter(d => S.owned[d]).length} in binder`;
+  countUp($('#k-owned'), s.owned); $('#ks-owned').textContent = `of ${s.total.toLocaleString()} · ${s.owned - Object.keys(vm.toFile).filter(d => vm.owned[d]).length} in binder`;
   $('#k-pct').textContent = (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%'; $('#ks-pct').textContent = 'of the whole Pokédex';
-  countUp($('#k-holo'), binderPoints()); $('#ks-holo').textContent = `${s.holoPlus} holo or better · rarity + value`;
+  countUp($('#k-holo'), binderPoints(vm)); $('#ks-holo').textContent = `${s.holoPlus} holo or better · rarity + value`;
   countUp($('#k-miss'), s.total - s.owned); $('#ks-miss').textContent = 'shown in their coolest form';
   document.querySelectorAll('.gen-h[data-g]').forEach(h => { const gi = +h.dataset.g, gg = GENS[gi];
-    h.innerHTML = `<b>Gen ${ROMAN[gi]} · ${gg[2]}</b> ${SPECIES.filter(x => x.gen === gi && ownedOf(x.dex)).length}/${gg[1] - gg[0] + 1}`; });
+    h.innerHTML = `<b>Gen ${ROMAN[gi]} · ${gg[2]}</b> ${SPECIES.filter(x => x.gen === gi && vOwned(x.dex)).length}/${gg[1] - gg[0] + 1}`; });
   requestAnimationFrame(() => { $('#kb-owned').style.width = pct + '%'; $('#kb-pct').style.width = pct + '%';
     $('#kb-holo').style.width = (s.owned ? s.holoPlus / s.owned * 100 : 0) + '%'; $('#kb-miss').style.width = (100 - pct) + '%'; });
 }
@@ -1230,50 +1339,52 @@ function renderKpis() {
 function filtered() {
   const q = UI.q, qn = q.replace('#','');
   let list = SPECIES.filter(sp => {
-    const o = ownedOf(sp.dex);
+    const o = vOwned(sp.dex);
     if (UI.gen >= 0 && sp.gen !== UI.gen) return false;
     if (UI.show === 'owned' && !o) return false;
     if (UI.show === 'missing' && o) return false;
-    if (UI.show === 'want' && (o || !WANT.has(sp.dex))) return false;
-    if (UI.show === 'tofile' && !(o && S.toFile[sp.dex])) return false;
-    if (UI.show === 'binder' && !(o && !S.toFile[sp.dex])) return false;
+    if (UI.show === 'want' && (o || !vWant(sp.dex))) return false;
+    if (UI.show === 'tofile' && !(o && vTF(sp.dex))) return false;
+    if (UI.show === 'binder' && !(o && !vTF(sp.dex))) return false;
     if (UI.show === 'unpicked' && !(o && !o.c)) return false;
+    if (UI.show === 'trade' && (o || !V.extras.some(p => p.owned[sp.dex]))) return false;
     if (UI.show === 'fav' && !FAVS.has(sp.dex)) return false;
     if (UI.tier >= 0 && (!o || o.t !== UI.tier)) return false;
     if (q && !(sp.name.toLowerCase().includes(q) || (/^\d+$/.test(qn) && String(sp.dex).startsWith(qn)))) return false;
     return true;
   });
-  const t = sp => ownedOf(sp.dex) ? ownedOf(sp.dex).t : -1;
+  const t = sp => vOwned(sp.dex) ? vOwned(sp.dex).t : -1;
   const by = { owned: (a,b) => (t(b) >= 0) - (t(a) >= 0), missing: (a,b) => (t(a) >= 0) - (t(b) >= 0), tierdown: (a,b) => t(b) - t(a),
     tierup: (a,b) => (t(a) < 0 ? 99 : t(a)) - (t(b) < 0 ? 99 : t(b)), name: (a,b) => a.name.localeCompare(b.name) }[UI.sort];
   if (by) list = list.slice().sort((a,b) => by(a,b) || a.dex - b.dex);
   return list;
 }
-function quickTile(sp) { const o = ownedOf(sp.dex), inB = o && !S.toFile[sp.dex];
-  return `<div class="tile qt${inB ? ' on' : o ? ' own' : ''}" data-dex="${sp.dex}" role="button" aria-label="${sp.name}: ${inB ? 'in binder' : o ? 'owned, not in binder' : 'not owned'}" tabindex="0"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${sp.dex}.png" alt=""><span class="qn">${sp.name}</span><span class="qd">#${String(sp.dex).padStart(3, '0')}</span><span class="qs">${inB ? '📒 In binder' : o ? '✓ Owned' : 'Not owned'}</span><span class="qc">${o ? '✓' : ''}</span></div>`; }
+function quickTile(sp) { const o = vOwned(sp.dex), inB = o && !vTF(sp.dex);
+  return `<div class="tile qt${inB ? ' on' : o ? ' own' : ''}" data-dex="${sp.dex}" role="button" aria-label="${sp.name}: ${inB ? 'in binder' : o ? 'owned, not in binder' : 'not owned'}" tabindex="0"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${sp.dex}.png" alt=""><span class="qn">${sp.name}</span><span class="qd">#${String(sp.dex).padStart(3, '0')}</span><span class="qs">${inB ? '📒 In binder' : o ? '✓ Owned' : 'Not owned'}</span>${pplQuick(sp.dex)}<span class="qc">${o ? '✓' : ''}</span></div>`; }
 function tileHTML(sp, i) {
   if (UI.quick) return quickTile(sp);
-  const o = ownedOf(sp.dex), c = displayCard(sp), nt = nextTier(sp);
+  const o = vOwned(sp.dex), c = cardFor(sp, o), nt = V.isMe ? nextTier(sp) : null;
   const tier = o ? o.t : sp.coolest.tier, tc = TYPE_C[sp.type];
   const badge = o ? TIERS[o.t] : null, nxt = nt != null ? TIERS[nt] : null;
-  return `<div class="tile ${o ? 'owned t' + o.t + (S.toFile[sp.dex] ? ' tofile' : '') : 'missing' + (WANT.has(sp.dex) ? ' want' : '')}" data-dex="${sp.dex}" style="--tc:${tc};--dl:${Math.min(i, 24) * 28}ms">
+  return `<div class="tile ${o ? 'owned t' + o.t + (vTF(sp.dex) ? ' tofile' : '') : 'missing' + (vWant(sp.dex) ? ' want' : '')}" data-dex="${sp.dex}" style="--tc:${tc};--dl:${Math.min(i, 24) * 28}ms">
     <div class="card3d"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${c.img}" alt="${sp.name}" data-dex="${sp.dex}"><div class="foil"></div><div class="glare"></div>
-      <div class="ribbon">${WANT.has(sp.dex) ? 'WANT' : 'MISSING'}</div>${o && S.toFile[sp.dex] ? '<div class="filetag out">NOT IN BINDER</div>' : ''}<div class="cool">Coolest: ${TIERS[sp.coolest.tier].l}</div>${FAVS.has(sp.dex) ? '<span class="favmark" title="Favorite">♥</span>' : ''}${window.PKX ? PKX.tileExtra(sp, o) : ''}</div>
+      <div class="ribbon">${vWant(sp.dex) ? 'WANT' : 'MISSING'}</div>${o && vTF(sp.dex) ? '<div class="filetag out">NOT IN BINDER</div>' : ''}<div class="cool">Coolest: ${TIERS[sp.coolest.tier].l}</div>${(V.isMe && FAVS.has(sp.dex)) ? '<span class="favmark" title="Favorite">♥</span>' : ''}${window.PKX ? PKX.tileExtra(sp, o) : ''}</div>
     <div class="meta"><span class="tdot"></span><span class="nm">${sp.name}</span><span class="num">#${String(sp.dex).padStart(3,'0')}</span></div>
-    <div class="status">${o ? `${S.toFile[sp.dex] ? '<span class="pill own">✓ Owned</span>' : '<span class="pill have">📒 In binder</span>'}<span class="badge" style="--bc:${badge.c}">${badge.l}</span>` : WANT.has(sp.dex) ? '<span class="pill want">★ Want</span><span class="pill need">✗ Need</span>' : '<span class="pill need">✗ Need</span>'}</div>
+    <div class="status">${o ? `${vTF(sp.dex) ? '<span class="pill own">✓ Owned</span>' : '<span class="pill have">📒 In binder</span>'}<span class="badge" style="--bc:${badge.c}">${badge.l}</span>` : vWant(sp.dex) ? '<span class="pill want">★ Want</span><span class="pill need">✗ Need</span>' : '<span class="pill need">✗ Need</span>'}</div>
+    ${pplTile(sp.dex)}
     <div class="acts">${o
-      ? `<button class="up" data-act="up" style="--nc:${nxt ? nxt.c : '#D97706'}" ${nxt ? '' : 'disabled'}>${nxt ? '⬆ ' + nxt.l : '★ Top form'}</button>${S.toFile[sp.dex] ? '<button class="fl" data-act="file" title="Put it in the binder">📒</button>' : ''}<button class="dn" data-act="dn" title="Step down a form (or remove)">↓</button>`
+      ? `<button class="up" data-act="up" style="--nc:${nxt ? nxt.c : '#D97706'}" ${nxt ? '' : 'disabled'}>${nxt ? '⬆ ' + nxt.l : '★ Top form'}</button>${vTF(sp.dex) ? '<button class="fl" data-act="file" title="Put it in the binder">📒</button>' : ''}<button class="dn" data-act="dn" title="Step down a form (or remove)">↓</button>`
       : `<button class="got" data-act="got">+ I have it</button>`}</div>
   </div>`;
 }
 function renderGrid() {
-  const list = filtered(), g = $('#grid');
+  view(); renderOwners(); const list = filtered(), g = $('#grid');
   $('#count').textContent = `${list.length.toLocaleString()} shown`;
   if (!list.length) { g.innerHTML = `<div class="empty"><div class="ball"></div>No Pokémon match. Try another name or number.</div>`; return; }
   const parts = [], showHeads = UI.sort === 'dex' && !UI.q; let lastGen = -2, idx = 0;
   list.forEach(sp => {
     if (showHeads && sp.gen !== lastGen) { lastGen = sp.gen; const gg = GENS[sp.gen];
-      const own = SPECIES.filter(x => x.gen === sp.gen && ownedOf(x.dex)).length, tot = gg[1] - gg[0] + 1;
+      const own = SPECIES.filter(x => x.gen === sp.gen && vOwned(x.dex)).length, tot = gg[1] - gg[0] + 1;
       parts.push({ head: true, sp, html: `<div class="gen-h" data-g="${sp.gen}"><b>Gen ${ROMAN[sp.gen]} · ${gg[2]}</b> ${own}/${tot}</div>` }); }
     parts.push({ sp, i: idx++ });
   });
@@ -1332,8 +1443,10 @@ function watchImgs() { imgScan = 0; document.querySelectorAll('img[data-src]:not
 new MutationObserver(() => { if (!imgScan) imgScan = requestAnimationFrame(watchImgs); }).observe(document.body, { childList: true, subtree: true });
 
 // Quick edit: one tap = owned / not owned (saved to Firebase on every tap)
-function quickCount() { const n = SPECIES.filter(sp => ownedOf(sp.dex)).length, out = Object.keys(S.toFile).filter(d => S.owned[d]).length; const el = $('#quickCount'); if (el) el.textContent = `📒 ${n - out} in binder · ✓ ${out} owned elsewhere · ${n} owned`; }
+function quickCount() { const vm = vMap(), n = SPECIES.filter(sp => vm.owned[sp.dex]).length, out = Object.keys(vm.toFile).filter(d => vm.owned[d]).length; const el = $('#quickCount'); if (el) el.textContent = `📒 ${n - out} in binder · ✓ ${out} owned elsewhere · ${n} owned`; }
 function quickToggle(dex) {
+  if (!(V || view()).self) return;
+  if (FRIEND) { friendToggle(dex); refreshTile(dex); const fe = document.querySelector(`.tile[data-dex="${dex}"]`); fe && fe.classList.add('pop'); renderKpis(); quickCount(); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} return; }
   // cycle: in binder -> owned (not in binder) -> not owned -> in binder
   if (S.owned[dex] && !S.toFile[dex]) { S.toFile[dex] = 1; }
   else if (S.owned[dex]) { delete S.owned[dex]; delete S.toFile[dex]; S.removed[dex] = 1; }
@@ -1425,7 +1538,7 @@ const fmtMoney = v => v >= 1000 ? '$' + Math.round(v).toLocaleString() : '$' + v
 function countMoney(el) { const to = +el.dataset.money, t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3);
   el.textContent = fmtMoney(to * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function renderInfo() {
-  const c = W.list[W.idx], sp = W.sp, own = ownedOf(sp.dex), mine = own && displayCard(sp) === c;
+  const c = W.list[W.idx], sp = W.sp, own = selfOwned(sp.dex), mine = own && cardFor(sp, own) === c;
   if (!c) { $('#info').innerHTML = '<div class="muted">No printings in this form.</div>'; return; }
   const t = TIERS[c.tier];
   // ----- the stat sheet: themed to the card's energy type, animated when a new card spins to the front -----
@@ -1434,8 +1547,8 @@ function renderInfo() {
   const pd = window.PKX && PKX.priceData ? PKX.priceData(c) : { loading: false };
   const total = SET_TOTAL[c.setId] || 0, hp = c.hp || 0;
   const ownHtml = mine && own.c ? `<div class="own gold"><b>★ This exact card is in your binder</b></div>`
-    : own ? `<div class="own have"><b>✓ You have ${sp.name} · ${S.toFile[sp.dex] ? 'not in your binder' : '📒 in your binder'}</b><span>${own.c ? 'A different printing' : 'Printing not set'}${c.tier > own.t ? ' · <em>this one would be an upgrade ⬆</em>' : ''}</span></div>`
-    : `<div class="own need"><b>✗ You need this one</b><span>${WANT.has(sp.dex) ? 'On your want list' : 'Not in your binder yet'}</span></div>`;
+    : own ? `<div class="own have"><b>✓ You have ${sp.name} · ${selfData().toFile[sp.dex] ? 'not in your binder' : '📒 in your binder'}</b><span>${own.c ? 'A different printing' : 'Printing not set'}${c.tier > own.t ? ' · <em>this one would be an upgrade ⬆</em>' : ''}</span></div>`
+    : `<div class="own need"><b>✗ You need this one</b><span>${(!FRIEND && WANT.has(sp.dex)) ? 'On your want list' : 'Not in your binder yet'}</span></div>`;
   const stages = ['Basic', 'Stage 1', 'Stage 2'];
   const evo = c.stage === 3 ? `<div class="evo special"><span class="on">Special card</span></div>`
     : `<div class="evo">${stages.map((s, i) => `<span class="${i === c.stage ? 'on' : i < c.stage ? 'past' : ''}">${s}</span>`).join('<i></i>')}</div>`;
@@ -1446,7 +1559,7 @@ function renderInfo() {
       <div class="cs-name"><h3>${c.name}</h3><div class="cs-sub">${c.set} · ${tn} type</div><span class="cardno">#${c.num}${total ? '/' + total : ''}</span></div>
       <div class="hpcorner"><small>HP</small><b>${hp || '–'}</b></div>
     </div>
-    ${ownHtml}
+    ${ownHtml}${whoHTML(sp)}
     <div class="rarity">
       <div class="gems" aria-label="Form ${c.tier + 1} of 6">${TIERS.map((tt, i) => `<i class="${i <= c.tier ? 'on' : ''}" style="--gc:${tt.c};--d:${i * 70}ms"></i>`).join('')}</div>
       <div class="rl"><b style="color:${t.c}">${t.l}</b><span>${c.rar}</span></div>
@@ -1631,24 +1744,25 @@ function applyCloud(books, box, favs, goals) {
   fillBinderSel(); save(); renderGrid(); const on = curView(); if (on !== 'collection') showView(on, false);
   if ($('#modal').classList.contains('on')) { renderArena(W.sp); go(W.idx); }
 }
-window.PKC = { wheelGo: i => go(i), tierOfRarity, cardPoints, binderPoints, applyCloud, setEditor, FAVS, GOALS, S, SPECIES, CARDS, BY_ID, TIERS, TYPE_C, GENS, ROMAN, WANT, D, save, displayCard, ownedOf, openWheel, toast, burst, shower, fmtDate, refreshTile, renderKpis, renderGrid, logMove, wheelRefresh: () => { if ($('#modal').classList.contains('on')) go(W.idx); } };
-renderGrid(); placePill(); window.PKX && PKX.start(); if (GAME === 'op') setTimeout(() => setGame('op'), 0);
+window.PKC = { wheelGo: i => go(i), tierOfRarity, cardPoints, binderPoints, applyCloud, setEditor, setPeople, setFriendStatus, setFriendName, persons, get friend() { return FRIEND; }, FAVS, GOALS, S, SPECIES, CARDS, BY_ID, TIERS, TYPE_C, GENS, ROMAN, WANT, D, save, displayCard, ownedOf, openWheel, toast, burst, shower, fmtDate, refreshTile, renderKpis, renderGrid, logMove, wheelRefresh: () => { if ($('#modal').classList.contains('on')) go(W.idx); } };
+if (FRIEND) { document.body.classList.add('fm'); if (Array.isArray(OWNERS) && !OWNERS.includes(SELF)) OWNERS = [SELF].concat(OWNERS); setFriendUI(); UI.quick = true; document.body.classList.add('quick'); $('#quickBtn').classList.add('on'); $('#quickBtn').setAttribute('aria-pressed', true); $('#quickBtn').textContent = '✓ Done editing'; }
+renderGrid(); quickCount(); placePill(); window.PKX && PKX.start(); if (GAME === 'op') setTimeout(() => setGame('op'), 0);
 { const v0 = (location.hash || '').slice(1); history.replaceState({ v: v0 || 'collection' }, ''); if (v0 && v0 !== 'collection') showView(v0, false); }
  document.fonts && document.fonts.ready.then(placePill);
 })();
 </script>
-<script src="js/ladder.js?v=41"></script>
-<script src="js/sets.js?v=41"></script>
-<script src="js/extras.js?v=41"></script>
-<script src="data/trending.js?v=41"></script>
-<script src="js/trending.js?v=41"></script>
-<script src="js/packs.js?v=41"></script>
-<script src="js/best.js?v=41"></script>
-<script src="js/onepiece.js?v=41"></script>
+<script src="js/ladder.js?v=42"></script>
+<script src="js/sets.js?v=42"></script>
+<script src="js/extras.js?v=42"></script>
+<script src="data/trending.js?v=42"></script>
+<script src="js/trending.js?v=42"></script>
+<script src="js/packs.js?v=42"></script>
+<script src="js/best.js?v=42"></script>
+<script src="js/onepiece.js?v=42"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="data/firebase-config.js?v=41"></script>
-<script src="js/cloud.js?v=41"></script>
+<script src="data/firebase-config.js?v=42"></script>
+<script src="js/cloud.js?v=42"></script>
 </body>
 </html>
